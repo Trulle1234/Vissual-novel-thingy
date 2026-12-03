@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://7xst21kgdqm7"]
 
+[ext_resource type="Script" uid="uid://3icfv0tnt3h6" path="res://dialog_system/textures.gd" id="1_7jktm"]
 [ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://theme.tres" id="1_80nbo"]
 [ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://icon.svg" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://nyhmv57ynknm" path="res://dialog_system/dialog.gd" id="3_feb5d"]
 [ext_resource type="Script" uid="uid://c1j32vt85wpf7" path="res://dialog_test.gd" id="4_fc0e3"]
+[ext_resource type="Script" uid="uid://ce72nq7alvgun" path="res://dialog_system/background.gd" id="6_ryrav"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_feb5d"]
 content_margin_left = 20.0
@@ -19,12 +21,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CharactersTextures" type="Control" parent="." unique_id=1959248747]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_7jktm")
 
 [node name="CharacterTex1" type="TextureRect" parent="CharactersTextures" unique_id=1386096473]
 visible = false
@@ -123,6 +127,18 @@ theme = ExtResource("1_80nbo")
 bbcode_enabled = true
 text = "Message"
 script = ExtResource("3_feb5d")
+
+[node name="Background" type="TextureRect" parent="." unique_id=681678745]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_e2o6t")
+stretch_mode = 6
+script = ExtResource("6_ryrav")
 
 [node name="DialogTest" type="Node" parent="." unique_id=1301838731]
 script = ExtResource("4_fc0e3")

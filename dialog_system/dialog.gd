@@ -1,9 +1,8 @@
 extends RichTextLabel
-class_name Dialog
 
 @onready var name_label: RichTextLabel = %NameLabel
 
-# clears all text and connects the dialog managers spoke signal to output_text
+# clears everything and connects the dialog managers spoke signal to output_text
 func _ready() -> void:
 	text = ""
 	name_label.text = ""
