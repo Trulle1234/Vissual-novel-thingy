@@ -20,9 +20,18 @@ func set_bg(sprite = null):
 	
 	DialogManager.enqueue(DialogManager.set_background.bind(texture))
 
+# opens a choice menue and returns the index of the selected choice
+func choice(prompt, options): # "Bing or bong?", ["Bing", "Bong"]
+	pass
+
 # adds a sprite alias for a texture to the sprites dict
 func add_sprite(s_name, texture):
 	sprites[s_name] = texture
 
+# wait for given time
 func wait(time):
 	DialogManager.enqueue(DialogManager._wait.bind(time))
+
+# runs the dialog managers play func
+func play():
+	DialogManager.play()

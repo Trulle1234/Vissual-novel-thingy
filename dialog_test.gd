@@ -18,4 +18,4 @@ func _ready() -> void:
 	scene.set_bg()
 	scene.say("*Narration*")
 	
-	DialogManager.play()
+	scene.play()

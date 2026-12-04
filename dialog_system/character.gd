@@ -46,6 +46,7 @@ func show(sprite = null, position = null):
 	
 	DialogManager.enqueue(DialogManager.show.bind(texture, position))
 
+# hides sprite optionaly at pos
 func hide(position = null):
 	DialogManager.enqueue(DialogManager.hide.bind(position))
 
