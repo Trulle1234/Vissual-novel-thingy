@@ -1,33 +1,32 @@
 extends Control
 
-@onready var h_box_container: HBoxContainer = $HBoxContainer
-
 # hide all charachter texture slots
 func _ready() -> void:
-	for c_tex in h_box_container.get_children():
-		c_tex.modulate.a = 0
+	for c_tex in get_children():
+		c_tex.hide()
 	
 	DialogManager.showed.connect(set_texture)
 	DialogManager.hid.connect(hide_texture)
 
 # hides all slots and sets a new one
-func set_texture(texture, pos):
-	var c_texs = h_box_container.get_children()
+func set_texture(texture, pos, clear = true):
+	var c_texs = get_children()
 	
-	for c_tex in c_texs:
-		c_tex.modulate.a = 0
+	if clear:
+		for c_tex in c_texs:
+			c_tex.hide()
 	
 	var slot = c_texs[pos]
 	
-	slot.modulate.a = 1
+	slot.show()
 	slot.texture = texture
 
 # hides slot or all slots
 func hide_texture(pos):
-	var c_texs = h_box_container.get_children()
+	var c_texs = get_children()
 	
 	if pos is int:
-		c_texs[pos].modulate.a = 0
+		c_texs[pos].hide()
 	else:
 		for c_tex in c_texs:
-			c_tex.modulate.a = 0
+			c_tex.hide()

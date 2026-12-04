@@ -35,32 +35,48 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7jktm")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CharactersTextures" unique_id=755459498]
-custom_minimum_size = Vector2(0, 330)
+[node name="CharacterTex1" type="TextureRect" parent="CharactersTextures" unique_id=1386096473]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 48.0
+offset_top = -231.0
+offset_right = 378.0
+offset_bottom = 99.0
+grow_vertical = 2
+texture = ExtResource("2_e2o6t")
+expand_mode = 2
+
+[node name="CharacterTex2" type="TextureRect" parent="CharactersTextures" unique_id=2063461668]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = -231.0
+offset_right = 165.0
+offset_bottom = 99.0
 grow_horizontal = 2
-grow_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -225)
-theme_override_constants/separation = 32
-alignment = 1
-
-[node name="CharacterTex1" type="TextureRect" parent="CharactersTextures/HBoxContainer" unique_id=1386096473]
-layout_mode = 2
+grow_vertical = 2
 texture = ExtResource("2_e2o6t")
 expand_mode = 2
 
-[node name="CharacterTex2" type="TextureRect" parent="CharactersTextures/HBoxContainer" unique_id=1331655133]
-layout_mode = 2
-texture = ExtResource("2_e2o6t")
-expand_mode = 2
-
-[node name="CharacterTex3" type="TextureRect" parent="CharactersTextures/HBoxContainer" unique_id=659423490]
-layout_mode = 2
+[node name="CharacterTex3" type="TextureRect" parent="CharactersTextures" unique_id=659423490]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -378.0
+offset_top = -231.0
+offset_right = -48.0
+offset_bottom = 99.0
+grow_horizontal = 0
+grow_vertical = 2
 texture = ExtResource("2_e2o6t")
 expand_mode = 2
 

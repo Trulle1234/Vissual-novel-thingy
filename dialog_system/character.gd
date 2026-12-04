@@ -34,7 +34,7 @@ func say(message, sprite = null, s_pos = null, wait_for_advance = true):
 	DialogManager.enqueue(DialogManager.say.bind(message, self, wait_for_advance))
 
 # shows a sprite at said position
-func show(sprite = null, position = null):
+func show(sprite = null, position = null, clear = true):
 	if sprite == null:
 		sprite = default_sprite
 	if position == null:
@@ -44,7 +44,7 @@ func show(sprite = null, position = null):
 	if sprite in sprites.keys():
 		texture = sprites[sprite]
 	
-	DialogManager.enqueue(DialogManager.show.bind(texture, position))
+	DialogManager.enqueue(DialogManager.show.bind(texture, position, clear))
 
 # hides sprite optionaly at pos
 func hide(position = null):

@@ -42,8 +42,8 @@ func say(message, speaker: DialogCharacter = null, wait_for_advance = true):
 		await advanced
 
 # show texture at
-func show(texture, pos):
-	showed.emit(texture, pos)
+func show(texture, pos, clear):
+	showed.emit(texture, pos, clear)
 
 # hide (at pos)
 func hide(pos):

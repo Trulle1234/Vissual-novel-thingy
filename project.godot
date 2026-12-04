@@ -15,8 +15,8 @@ run/main_scene="uid://7xst21kgdqm7"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/stretch_mode=0
-boot_splash/image="uid://b8uqubmxil584"
-config/icon="uid://b8uqubmxil584"
+boot_splash/image="uid://cgkcy0b3pmkrg"
+config/icon="uid://cgkcy0b3pmkrg"
 
 [autoload]
 
