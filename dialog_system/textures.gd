@@ -26,7 +26,7 @@ func set_texture(texture, pos):
 func hide_texture(pos):
 	var c_texs = h_box_container.get_children()
 	
-	if pos:
+	if pos is int:
 		c_texs[pos].modulate.a = 0
 	else:
 		for c_tex in c_texs:
