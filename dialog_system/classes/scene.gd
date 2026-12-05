@@ -2,6 +2,7 @@ extends RefCounted
 class_name DialogScene
 
 var sprites = {}
+var variables = {}
 
 # initializes scene with background
 func _init(bg_texture = null) -> void:
@@ -31,9 +32,33 @@ func choice(options, callback: Callable = Callable()):
 			DialogManager.insert_commands(callback.bind(index))
 	)
 
+func branch(condition: Callable, on_true: Callable, on_false = null):
+	run(func():
+		if condition.call():
+			on_true.call()
+		elif on_false != null:
+			on_false.call()
+	)
+
 # adds a sprite alias for a texture to the sprites dict
 func add_sprite(s_name, texture):
 	sprites[s_name] = texture
+
+# creates or sets a scene var
+func set_var(var_name, value):
+	DialogManager.enqueue(func():
+		variables[var_name] = value
+	)
+
+# gets the value of one of the scene vars
+func get_var(var_name, default = null):
+	return variables.get(var_name, default)
+
+# executes a callback during playback
+func run(callback: Callable):
+	DialogManager.enqueue(func():
+		DialogManager.insert_commands(callback)
+	)
 
 # wait for given time
 func wait(time):

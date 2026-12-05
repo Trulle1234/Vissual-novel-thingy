@@ -56,6 +56,9 @@ func say(message, speaker: DialogCharacter = null, wait_for_advance = true,  ani
 	if not anim_speed:
 		anim_speed = def_anim_speed
 	
+	if message is Callable:
+		message = message.call()
+	
 	speaking = true
 	spoke.emit(message, speaker, anim, anim_speed)
 	

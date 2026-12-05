@@ -12,6 +12,8 @@ var default_on_shelf
 var default_sprite
 var sprites = {}
 
+var variables = {}
+
 # initializes character with name, name color, default pos and default sprite
 func _init(c_name = "Stranger", c_name_color = Color.WHITE, def_pos = 1, def_sprite = null, def_on_shelf = false) -> void:
 	name = c_name
@@ -57,6 +59,16 @@ func hide(position = null):
 # adds a sprite alias for a texture to the sprites dict
 func add_sprite(s_name, texture):
 	sprites[s_name] = texture
+
+# creates or sets a charachter var
+func set_var(var_name, value):
+	DialogManager.enqueue(func():
+		variables[var_name] = value.call() if value is Callable else value
+	)
+
+# gets the value of one of the charachters vars
+func get_var(var_name, default = null):
+	return variables.get(var_name, default)
 
 # sets the default sprite that is used when non is specified
 func set_def_sprite(sprite):
