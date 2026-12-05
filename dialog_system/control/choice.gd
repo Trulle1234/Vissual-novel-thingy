@@ -20,8 +20,6 @@ func choice(options):
 		var new_button = BUTTON.instantiate()
 		add_child(new_button)
 		
-		if i == 0:
-			new_button.grab_focus.call_deferred()
 		new_button.text = options[i]
 		new_button.pressed.connect(select.bind(i))
 
