@@ -179,6 +179,15 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 
+[node name="ColorRect" type="ColorRect" parent="Layout/DialogSystem/DialogBox" unique_id=1077951549]
+z_index = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 59.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
 [node name="NameLabel" type="RichTextLabel" parent="Layout/DialogSystem/DialogBox" unique_id=1112402114]
 unique_name_in_owner = true
 z_index = 99
@@ -207,8 +216,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_80nbo")
 bbcode_enabled = true
-text = "Message
-[i]italics wow[/i] bing bong"
+text = "Message"
+scroll_active = false
+scroll_following_visible_characters = true
 visible_characters_behavior = 1
 script = ExtResource("3_feb5d")
 

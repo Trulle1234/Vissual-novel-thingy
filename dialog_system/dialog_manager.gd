@@ -1,6 +1,6 @@
 extends Node
 
-signal spoke(message, speaker: DialogCharacter, effect, effect_speed)
+signal spoke(message, speaker: DialogCharacter, anim, anim_speed)
 signal showed(texture, pos)
 signal set_bg(texture)
 signal hid(pos)
@@ -17,6 +17,9 @@ var insert_index = -1
 
 var all_characters = []
 var commands = []
+
+var def_anim = null
+var def_anim_speed = 1
 
 # adds a command to queue
 func enqueue(command: Callable):
@@ -46,9 +49,14 @@ func play():
 	finished.emit()
 
 # displays a message
-func say(message, speaker: DialogCharacter = null, wait_for_advance = true,  effect = null, effect_speed = 1):
+func say(message, speaker: DialogCharacter = null, wait_for_advance = true,  anim = null, anim_speed = null):
+	if not anim:
+		anim = def_anim
+	if not anim_speed:
+		anim_speed = def_anim_speed
+	
 	speaking = true
-	spoke.emit(message, speaker, effect, effect_speed)
+	spoke.emit(message, speaker, anim, anim_speed)
 	
 	if wait_for_advance:
 		await advanced

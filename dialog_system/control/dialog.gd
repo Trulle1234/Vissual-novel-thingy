@@ -17,11 +17,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 # outputs the text to the dialog box, along with speaker name
-func output_text(message, speaker: DialogCharacter = null, effect = null, effect_speed = 1):
+func output_text(message, speaker: DialogCharacter = null, anim = null, anim_speed = 20):
 	name_label.text = speaker.colored_name if speaker else ""
-	
-	dialog_anims.play("RESET")
-	if effect and dialog_anims.has_animation(effect):
-		dialog_anims.play(effect)
-	
 	text = message
+	
+	dialog_anims.speed_scale = 1
+	dialog_anims.play("RESET")
+	dialog_anims.advance(0)
+	
+	if anim and dialog_anims.has_animation(anim):
+		dialog_anims.speed_scale = 1000.0 * dialog_anims.get_animation(anim).length / (max(1, get_total_character_count()) * anim_speed)
+		dialog_anims.play(anim)

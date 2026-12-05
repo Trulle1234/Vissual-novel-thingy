@@ -8,8 +8,8 @@ func _init(bg_texture = null) -> void:
 	DialogManager.enqueue(DialogManager.set_background.bind(bg_texture))
 
 # tell dialog manager to say something
-func say(message, wait_for_advance = true, effect = null):
-	DialogManager.enqueue(DialogManager.say.bind(message, null, wait_for_advance, effect))
+func say(message, wait_for_advance = true, anim = null, anim_speed = null):
+	DialogManager.enqueue(DialogManager.say.bind(message, null, wait_for_advance, anim, anim_speed))
 
 # sets a sprite as bg
 func set_bg(sprite = null):
@@ -38,6 +38,10 @@ func add_sprite(s_name, texture):
 # wait for given time
 func wait(time):
 	DialogManager.enqueue(DialogManager._wait.bind(time))
+
+func set_def_anim(animation, speed = 20):
+	DialogManager.def_anim = animation
+	DialogManager.def_anim_speed = speed
 
 # runs the dialog managers play func
 func play():
