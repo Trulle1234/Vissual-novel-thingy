@@ -18,6 +18,42 @@ content_margin_left = 20.0
 content_margin_top = 8.0
 content_margin_right = 0.0
 
+[sub_resource type="Animation" id="Animation_j5wjh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Layout/DialogSystem/DialogBox/DialogLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_vef74"]
+resource_name = "typewriter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Layout/DialogSystem/DialogBox/DialogLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hve3p"]
+_data = {
+&"RESET": SubResource("Animation_j5wjh"),
+&"typewriter": SubResource("Animation_vef74")
+}
+
 [node name="Game" type="Control" unique_id=1816121335]
 layout_mode = 3
 anchors_preset = 15
@@ -171,8 +207,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_80nbo")
 bbcode_enabled = true
-text = "Message"
+text = "Message
+[i]italics wow[/i] bing bong"
+visible_characters_behavior = 1
 script = ExtResource("3_feb5d")
+
+[node name="DialogAnimationPlayer" type="AnimationPlayer" parent="Layout/DialogSystem" unique_id=1130070596]
+unique_name_in_owner = true
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_hve3p")
 
 [node name="ChoicePopup" type="VBoxContainer" parent="." unique_id=959915678]
 layout_mode = 1

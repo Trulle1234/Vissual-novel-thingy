@@ -8,8 +8,8 @@ func _init(bg_texture = null) -> void:
 	DialogManager.enqueue(DialogManager.set_background.bind(bg_texture))
 
 # tell dialog manager to say something
-func say(message, wait_for_advance = true):
-	DialogManager.enqueue(DialogManager.say.bind(message, null, wait_for_advance))
+func say(message, wait_for_advance = true, effect = null):
+	DialogManager.enqueue(DialogManager.say.bind(message, null, wait_for_advance, effect))
 
 # sets a sprite as bg
 func set_bg(sprite = null):
@@ -21,6 +21,9 @@ func set_bg(sprite = null):
 
 # opens a choice menue and returns the index of the selected choice
 func choice(options, callback: Callable = Callable()):
+	if not options:
+		return
+	
 	DialogManager.enqueue(func():
 		var index = await DialogManager.choice(options)
 		

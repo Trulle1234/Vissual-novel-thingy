@@ -1,6 +1,6 @@
 extends Node
 
-signal spoke(message, speaker: DialogCharacter)
+signal spoke(message, speaker: DialogCharacter, effect, effect_speed)
 signal showed(texture, pos)
 signal set_bg(texture)
 signal hid(pos)
@@ -46,9 +46,9 @@ func play():
 	finished.emit()
 
 # displays a message
-func say(message, speaker: DialogCharacter = null, wait_for_advance = true):
+func say(message, speaker: DialogCharacter = null, wait_for_advance = true,  effect = null, effect_speed = 1):
 	speaking = true
-	spoke.emit(message, speaker)
+	spoke.emit(message, speaker, effect, effect_speed)
 	
 	if wait_for_advance:
 		await advanced

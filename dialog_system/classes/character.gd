@@ -22,7 +22,7 @@ func _init(c_name = "Stranger", c_name_color = Color.WHITE, def_pos = 1, def_spr
 	DialogManager.all_characters.append(self)
 
 # tell dialog manager to say something as self
-func say(message, sprite = null, s_pos = null, wait_for_advance = true):
+func say(message, sprite = null, s_pos = null, wait_for_advance = true, effect = null, effect_speed = 1):
 	if s_pos == null:
 		s_pos = default_pos
 	
@@ -31,7 +31,7 @@ func say(message, sprite = null, s_pos = null, wait_for_advance = true):
 	elif default_sprite:
 		show(default_sprite, s_pos)
 	
-	DialogManager.enqueue(DialogManager.say.bind(message, self, wait_for_advance))
+	DialogManager.enqueue(DialogManager.say.bind(message, self, wait_for_advance, effect, effect_speed))
 
 # shows a sprite at said position
 func show(sprite = null, position = null, clear = true):
