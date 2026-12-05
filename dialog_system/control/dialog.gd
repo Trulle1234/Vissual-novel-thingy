@@ -28,3 +28,4 @@ func output_text(message, speaker: DialogCharacter = null, anim = null, anim_spe
 	if anim and dialog_anims.has_animation(anim):
 		dialog_anims.speed_scale = 1000.0 * dialog_anims.get_animation(anim).length / (max(1, get_total_character_count()) * anim_speed)
 		dialog_anims.play(anim)
+		dialog_anims.advance(0)
