@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cqjjyjbd2rfbg"]
+
+[ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="1_krae8"]
+
+[node name="Button1" type="Button" unique_id=1810827743]
+custom_minimum_size = Vector2(456, 0)
+theme = ExtResource("1_krae8")
+text = "Option 1"

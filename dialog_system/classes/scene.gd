@@ -1,12 +1,11 @@
 extends RefCounted
 class_name DialogScene
 
-var background
 var sprites = {}
 
 # initializes scene with background
-func _init(bg = null) -> void:
-	background = bg
+func _init(bg_texture = null) -> void:
+	DialogManager.enqueue(DialogManager.set_background.bind(bg_texture))
 
 # tell dialog manager to say something
 func say(message, wait_for_advance = true):
@@ -21,8 +20,8 @@ func set_bg(sprite = null):
 	DialogManager.enqueue(DialogManager.set_background.bind(texture))
 
 # opens a choice menue and returns the index of the selected choice
-func choice(prompt, options): # "Bing or bong?", ["Bing", "Bong"]
-	pass
+func choice(options):
+	DialogManager.enqueue(DialogManager.choice.bind(options))
 
 # adds a sprite alias for a texture to the sprites dict
 func add_sprite(s_name, texture):

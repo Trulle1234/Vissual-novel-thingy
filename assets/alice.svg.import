@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqu1inaiobtp0"
-path="res://.godot/imported/bob.svg-5757befb9c834cb2e4ae1296ae15c234.ctex"
+uid="uid://bpbkjtxlkvkoc"
+path="res://.godot/imported/alice.svg-ec09133a428715bdcbdbc40810e0a85a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bob.svg"
-dest_files=["res://.godot/imported/bob.svg-5757befb9c834cb2e4ae1296ae15c234.ctex"]
+source_file="res://assets/alice.svg"
+dest_files=["res://.godot/imported/alice.svg-ec09133a428715bdcbdbc40810e0a85a.ctex"]
 
 [params]
 

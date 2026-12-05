@@ -5,6 +5,7 @@ signal showed(texture, pos)
 signal set_bg(texture)
 signal hid(pos)
 signal wait_for(time)
+signal opened_choice(options)
 
 signal advanced
 signal finished
@@ -52,6 +53,9 @@ func hide(pos):
 # sets bg texture
 func set_background(texture):
 	set_bg.emit(texture)
+
+func choice(options):
+	opened_choice.emit(options)
 
 func _wait(time):
 	await get_tree().create_timer(time).timeout
