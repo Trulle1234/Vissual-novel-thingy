@@ -1,37 +1,59 @@
 [gd_resource type="Theme" format=3 uid="uid://btiygopctawqw"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1x85"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.14406255, 0.14406255, 0.14406249, 1)
+[sub_resource type="Gradient" id="Gradient_5x3i2"]
+offsets = PackedFloat32Array(0, 0.15, 0.4, 0.6, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6431373, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.6431373, 1, 1, 1, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cjfk0"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 1)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wl1kw"]
+gradient = SubResource("Gradient_5x3i2")
+width = 512
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj6dk"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j5wjh"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = SubResource("GradientTexture1D_wl1kw")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvktn"]
-content_margin_left = 35.0
-content_margin_top = 60.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0, 0, 0, 1)
+[sub_resource type="Gradient" id="Gradient_wl1kw"]
+offsets = PackedFloat32Array(0, 0.15, 0.4, 0.6, 0.85, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6431373, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0.6431373, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lu33j"]
+gradient = SubResource("Gradient_wl1kw")
+width = 512
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wycmq"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = SubResource("GradientTexture1D_lu33j")
+
+[sub_resource type="Gradient" id="Gradient_y61vb"]
+offsets = PackedFloat32Array(0, 0.05, 0.25, 0.75, 0.95, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6431373, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0.6431373, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hve3p"]
+gradient = SubResource("Gradient_y61vb")
+width = 512
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lu33j"]
+content_margin_left = 105.0
+content_margin_top = 0.0
+content_margin_right = 105.0
+content_margin_bottom = 15.0
+texture = SubResource("GradientTexture1D_hve3p")
 
 [resource]
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/colors/icon_hover_color = Color(0, 0, 0, 1)
 Button/font_sizes/font_size = 28
-Button/styles/hover = SubResource("StyleBoxFlat_e1x85")
-Button/styles/normal = SubResource("StyleBoxFlat_cjfk0")
-Button/styles/pressed = SubResource("StyleBoxFlat_vj6dk")
+Button/styles/focus = SubResource("StyleBoxTexture_j5wjh")
+Button/styles/hover = SubResource("StyleBoxTexture_j5wjh")
+Button/styles/normal = SubResource("StyleBoxTexture_wycmq")
+Button/styles/pressed = SubResource("StyleBoxTexture_j5wjh")
 RichTextLabel/font_sizes/bold_font_size = 28
 RichTextLabel/font_sizes/bold_italics_font_size = 28
 RichTextLabel/font_sizes/italics_font_size = 28
 RichTextLabel/font_sizes/mono_font_size = 28
 RichTextLabel/font_sizes/normal_font_size = 28
-RichTextLabel/styles/normal = SubResource("StyleBoxFlat_wvktn")
+RichTextLabel/styles/normal = SubResource("StyleBoxTexture_lu33j")

@@ -1,7 +1,7 @@
 extends Node
 
 signal spoke(message, speaker: DialogCharacter, anim, anim_speed)
-signal showed(texture, pos)
+signal showed(texture, pos, on_shelf, clear)
 signal set_bg(texture)
 signal hid(pos)
 signal opened_choice(options)
@@ -39,6 +39,7 @@ func play():
 	if playing:
 		return
 	
+	await get_tree().process_frame
 	playing = true
 	
 	while not commands.is_empty():
@@ -62,8 +63,8 @@ func say(message, speaker: DialogCharacter = null, wait_for_advance = true,  ani
 		await advanced
 
 # show texture at
-func show(texture, pos, clear):
-	showed.emit(texture, pos, clear)
+func show(texture, pos, on_shelf, clear):
+	showed.emit(texture, pos, on_shelf, clear)
 
 # hide (at pos)
 func hide(pos):

@@ -13,9 +13,17 @@
 shader = ExtResource("6_eow3j")
 shader_parameter/blur_amount = 4.30000020425
 
+[sub_resource type="Gradient" id="Gradient_y61vb"]
+offsets = PackedFloat32Array(0, 0.05, 0.25, 0.75, 0.95, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.6431373, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0.6431373, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j5wjh"]
+gradient = SubResource("Gradient_y61vb")
+width = 512
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_feb5d"]
-content_margin_left = 20.0
-content_margin_top = 8.0
+content_margin_left = 75.0
+content_margin_top = 14.0
 content_margin_right = 0.0
 
 [sub_resource type="Animation" id="Animation_j5wjh"]
@@ -124,10 +132,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = -329.0
-offset_right = 362.0
-offset_bottom = 1.0
+offset_left = 48.0
+offset_top = -105.0
+offset_right = 378.0
+offset_bottom = 225.0
 grow_vertical = 0
 texture = ExtResource("2_e2o6t")
 stretch_mode = 5
@@ -140,9 +148,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -165.0
-offset_top = -329.0
+offset_top = -105.0
 offset_right = 165.0
-offset_bottom = 1.0
+offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("2_e2o6t")
@@ -155,10 +163,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -362.0
-offset_top = -329.0
-offset_right = -32.0
-offset_bottom = 1.0
+offset_left = -378.0
+offset_top = -105.0
+offset_right = -48.0
+offset_bottom = 225.0
 grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource("2_e2o6t")
@@ -179,14 +187,13 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 
-[node name="ColorRect" type="ColorRect" parent="Layout/DialogSystem/DialogBox" unique_id=1077951549]
-z_index = 1
+[node name="TextureRect" type="TextureRect" parent="Layout/DialogSystem/DialogBox" unique_id=1165383100]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 59.0
+offset_bottom = 61.0
 grow_horizontal = 2
-color = Color(0, 0, 0, 1)
+texture = SubResource("GradientTexture1D_j5wjh")
 
 [node name="NameLabel" type="RichTextLabel" parent="Layout/DialogSystem/DialogBox" unique_id=1112402114]
 unique_name_in_owner = true
@@ -212,6 +219,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_top = 61.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_80nbo")

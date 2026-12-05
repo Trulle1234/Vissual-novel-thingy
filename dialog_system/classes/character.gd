@@ -7,16 +7,18 @@ var colored_name
 
 var pos
 var default_pos
+var default_on_shelf
 
 var default_sprite
 var sprites = {}
 
 # initializes character with name, name color, default pos and default sprite
-func _init(c_name = "Stranger", c_name_color = Color.WHITE, def_pos = 1, def_sprite = null) -> void:
+func _init(c_name = "Stranger", c_name_color = Color.WHITE, def_pos = 1, def_sprite = null, def_on_shelf = false) -> void:
 	name = c_name
 	name_color = c_name_color
 	default_pos = def_pos
 	default_sprite = def_sprite
+	default_on_shelf = def_on_shelf
 	
 	colored_name = "[color=#%s]%s[/color]" % [name_color.to_html(), name]
 	DialogManager.all_characters.append(self)
@@ -34,17 +36,19 @@ func say(message, sprite = null, s_pos = null, wait_for_advance = true, anim = n
 	DialogManager.enqueue(DialogManager.say.bind(message, self, wait_for_advance, anim, anim_speed))
 
 # shows a sprite at said position
-func show(sprite = null, position = null, clear = true):
+func show(sprite = null, position = null, on_shelf = null, clear = true):
 	if sprite == null:
 		sprite = default_sprite
 	if position == null:
 		position = default_pos
+	if on_shelf == null:
+		on_shelf = default_on_shelf
 	
 	var texture = sprite
 	if sprite in sprites.keys():
 		texture = sprites[sprite]
 	
-	DialogManager.enqueue(DialogManager.show.bind(texture, position, clear))
+	DialogManager.enqueue(DialogManager.show.bind(texture, position, on_shelf, clear))
 
 # hides sprite optionaly at pos
 func hide(position = null):
