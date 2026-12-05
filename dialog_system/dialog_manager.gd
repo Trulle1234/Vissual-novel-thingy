@@ -4,8 +4,8 @@ signal spoke(message, speaker: DialogCharacter)
 signal showed(texture, pos)
 signal set_bg(texture)
 signal hid(pos)
-signal wait_for(time)
 signal opened_choice(options)
+signal choice_selected(index)
 
 signal advanced
 signal finished
@@ -13,12 +13,23 @@ signal finished
 var speaking = false
 var playing = false
 
+var insert_index = -1
+
 var all_characters = []
 var commands = []
 
 # adds a command to queue
 func enqueue(command: Callable):
-	commands.append(command)
+	if insert_index >= 0:
+		commands.insert(insert_index, command)
+		insert_index += 1
+	else:
+		commands.append(command)
+
+func insert_commands(callback: Callable):
+	insert_index = 0
+	callback.call()
+	insert_index = -1
 
 # executes queued commands
 func play():
@@ -55,7 +66,10 @@ func set_background(texture):
 	set_bg.emit(texture)
 
 func choice(options):
+	speaking = false
 	opened_choice.emit(options)
+	
+	return await choice_selected
 
 func _wait(time):
 	await get_tree().create_timer(time).timeout

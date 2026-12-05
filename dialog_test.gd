@@ -3,19 +3,23 @@ extends Node
 func _ready() -> void:
 	var scene = DialogScene.new()
 	
-	var bob = DialogCharacter.new("Bob", Color.HOT_PINK, 0)
-	var alice = DialogCharacter.new("Alice", Color.CYAN, 2)
-	
-	bob.set_def_sprite(preload("uid://dqu1inaiobtp0"))
-	alice.set_def_sprite(preload("uid://bpbkjtxlkvkoc"))
+	var bob = DialogCharacter.new("Bob", Color.HOT_PINK, 0, preload("uid://dqu1inaiobtp0"))
+	var alice = DialogCharacter.new("Alice", Color.CYAN, 2, preload("uid://bpbkjtxlkvkoc"))
 	
 	bob.say("Hello Alice!")
 	scene.set_bg(preload("uid://qcxqiaabamom"))
 	alice.say("Hello Bob!")
+	
 	alice.hide()
 	scene.say("", false)
 	scene.wait(1.5)
 	scene.set_bg()
-	scene.say("*Narration*")
+	
+	bob.say("A or B?", null, null, false)
+	scene.choice(["A", "B"], func(i):
+		match i:
+			0: bob.say("Great choice!")
+			1: bob.say("Wrong, A is better.")
+	)
 	
 	scene.play()

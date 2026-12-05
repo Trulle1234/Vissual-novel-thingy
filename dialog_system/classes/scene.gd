@@ -20,8 +20,13 @@ func set_bg(sprite = null):
 	DialogManager.enqueue(DialogManager.set_background.bind(texture))
 
 # opens a choice menue and returns the index of the selected choice
-func choice(options):
-	DialogManager.enqueue(DialogManager.choice.bind(options))
+func choice(options, callback: Callable = Callable()):
+	DialogManager.enqueue(func():
+		var index = await DialogManager.choice(options)
+		
+		if callback.is_valid():
+			DialogManager.insert_commands(callback.bind(index))
+	)
 
 # adds a sprite alias for a texture to the sprites dict
 func add_sprite(s_name, texture):

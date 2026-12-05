@@ -11,12 +11,18 @@ func _ready() -> void:
 # creates menue from options and returns
 func choice(options):
 	for button in get_children():
+		remove_child(button)
 		button.queue_free()
 		
 	show()
 		
-	for option in options:
+	for i in range(options.size()):
 		var new_button = BUTTON.instantiate()
 		add_child(new_button)
 		
-		new_button.text = option
+		new_button.text = options[i]
+		new_button.pressed.connect(select.bind(i))
+
+func select(index):
+	hide()
+	DialogManager.choice_selected.emit(index)
