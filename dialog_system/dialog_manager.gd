@@ -2,11 +2,12 @@ extends Node
 
 signal spoke(message, speaker: DialogCharacter, anim, anim_speed)
 signal showed(texture, pos, on_shelf, clear)
-signal set_bg(texture)
+signal set_bg(texture, anim, anim_speed)
 signal hid(pos)
 signal opened_choice(options)
 signal choice_selected(index)
 
+signal bg_finished
 signal advanced
 signal finished
 
@@ -44,6 +45,7 @@ func play():
 	
 	while not commands.is_empty():
 		var command = commands.pop_front()
+		
 		await command.call()
 	
 	playing = false
@@ -74,8 +76,9 @@ func hide(pos):
 	hid.emit(pos)
 
 # sets bg texture
-func set_background(texture):
-	set_bg.emit(texture)
+func set_background(texture, anim = null, anim_speed = 1):
+	set_bg.emit.call_deferred(texture, anim, anim_speed)
+	await bg_finished
 
 func choice(options):
 	speaking = false

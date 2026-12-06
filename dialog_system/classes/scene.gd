@@ -4,8 +4,16 @@ class_name DialogScene
 var sprites = {}
 var variables = {}
 
+var default_bg_anim
+var default_bg_anim_speed
+
 # initializes scene with background
-func _init(bg_texture = null) -> void:
+func _init(bg_texture = null, def_anim = null, def_anim_speed = 20, def_bg_anim = null, def_bg_anim_speed = 1) -> void:
+	DialogManager.def_anim = def_anim
+	DialogManager.def_anim_speed = def_anim_speed
+	default_bg_anim = def_bg_anim
+	default_bg_anim_speed = def_bg_anim_speed
+	
 	DialogManager.enqueue(DialogManager.set_background.bind(bg_texture))
 
 # tell dialog manager to say something
@@ -13,12 +21,17 @@ func say(message, wait_for_advance = true, anim = null, anim_speed = null):
 	DialogManager.enqueue(DialogManager.say.bind(message, null, wait_for_advance, anim, anim_speed))
 
 # sets a sprite as bg
-func set_bg(sprite = null):
+func set_bg(sprite = null, anim = null, anim_speed = null):
+	if not anim:
+		anim = default_bg_anim
+	if not anim_speed:
+		anim_speed = default_bg_anim_speed
+	
 	var texture = sprite
 	if sprite in sprites.keys():
 		texture = sprites[sprite]
 	
-	DialogManager.enqueue(DialogManager.set_background.bind(texture))
+	DialogManager.enqueue(DialogManager.set_background.bind(texture, anim, anim_speed))
 
 # opens a choice menue and returns the index of the selected choice
 func choice(options, callback: Callable = Callable()):
@@ -67,6 +80,10 @@ func wait(time):
 func set_def_anim(animation, speed = 20):
 	DialogManager.def_anim = animation
 	DialogManager.def_anim_speed = speed
+
+func set_def_bg_anim(animation, speed = 1):
+	default_bg_anim = animation
+	default_bg_anim_speed = speed
 
 # runs the dialog managers play func
 func play():
