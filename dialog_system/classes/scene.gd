@@ -2,6 +2,7 @@ extends RefCounted
 class_name DialogScene
 
 var sprites = {}
+var audios = {}
 var variables = {}
 
 var default_bg_anim
@@ -34,7 +35,11 @@ func set_bg(sprite = null, anim = null, anim_speed = null):
 	DialogManager.enqueue(DialogManager.set_background.bind(texture, anim, anim_speed))
 
 func play_sound(audio, volume = 0, pitch = 1):
-	DialogManager.enqueue(DialogManager.play_sound.bind(audio, volume, pitch))
+	var audio_to_play = audio
+	if audio in audios.keys():
+		audio_to_play = audios[audio]
+	
+	DialogManager.enqueue(DialogManager.play_sound.bind(audio_to_play, volume, pitch))
 
 # opens a choice menue and returns the index of the selected choice
 func choice(options, callback: Callable = Callable()):
@@ -68,6 +73,10 @@ func branch(condition: Callable, on_true: Callable, on_false = null):
 # adds a sprite alias for a texture to the sprites dict
 func add_sprite(s_name, texture):
 	sprites[s_name] = texture
+
+# adds an audio to audios dict
+func add_audio(a_name, audio):
+	audios[a_name] = audio
 
 # creates or sets a scene var
 func set_var(var_name, value):
