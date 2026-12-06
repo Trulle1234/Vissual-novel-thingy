@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Story Game"
+config/name="Ren'GD"
 run/main_scene="uid://7xst21kgdqm7"
 config/features=PackedStringArray("4.7", "Mobile")
 run/max_fps=60
