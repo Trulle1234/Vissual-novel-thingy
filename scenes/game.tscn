@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://7xst21kgdqm7"]
 
-[ext_resource type="Script" uid="uid://3icfv0tnt3h6" path="res://dialog_system/control/textures.gd" id="1_7jktm"]
-[ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="1_80nbo"]
-[ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://assets/icon.svg" id="2_e2o6t"]
-[ext_resource type="Script" uid="uid://nyhmv57ynknm" path="res://dialog_system/control/dialog.gd" id="3_feb5d"]
-[ext_resource type="Script" uid="uid://c1j32vt85wpf7" path="res://dialog_test.gd" id="4_fc0e3"]
-[ext_resource type="Shader" uid="uid://tl15pwt7n5li" path="res://assets/blur.gdshader" id="6_eow3j"]
-[ext_resource type="Script" uid="uid://ce72nq7alvgun" path="res://dialog_system/control/background.gd" id="6_ryrav"]
-[ext_resource type="Script" uid="uid://6kqnb2td1fxs" path="res://dialog_system/control/choice.gd" id="7_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://qcxqiaabamom" path="res://assets/icon.svg" id="1_0tnpc"]
+[ext_resource type="Script" uid="uid://ce72nq7alvgun" path="res://dialog_system/control/background.gd" id="2_vtaks"]
+[ext_resource type="Shader" uid="uid://tl15pwt7n5li" path="res://assets/blur.gdshader" id="3_kvpfn"]
+[ext_resource type="Script" uid="uid://3icfv0tnt3h6" path="res://dialog_system/control/textures.gd" id="4_dinhu"]
+[ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="5_kvuet"]
+[ext_resource type="Script" uid="uid://nyhmv57ynknm" path="res://dialog_system/control/dialog.gd" id="6_trtic"]
+[ext_resource type="Script" uid="uid://6kqnb2td1fxs" path="res://dialog_system/control/choice.gd" id="7_ir15t"]
+[ext_resource type="Script" uid="uid://i1vvhidchf0i" path="res://dialog_system/audio.gd" id="8_ca42v"]
+[ext_resource type="Script" uid="uid://c1j32vt85wpf7" path="res://dialog_test.gd" id="9_rysoc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eow3j"]
-shader = ExtResource("6_eow3j")
+shader = ExtResource("3_kvpfn")
 shader_parameter/blur_amount = 4.30000020425
 
 [sub_resource type="Animation" id="Animation_hve3p"]
@@ -155,9 +156,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_e2o6t")
+texture = ExtResource("1_0tnpc")
 stretch_mode = 5
-script = ExtResource("6_ryrav")
+script = ExtResource("2_vtaks")
 
 [node name="Blur" type="ColorRect" parent="BGSubViewportContainer/SubViewport/Background" unique_id=259029395]
 z_index = -2
@@ -178,7 +179,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_e2o6t")
+texture = ExtResource("1_0tnpc")
 stretch_mode = 6
 
 [node name="BGAnimationPlayer" type="AnimationPlayer" parent="BGSubViewportContainer/SubViewport/Background" unique_id=2018303428]
@@ -198,7 +199,7 @@ theme_override_constants/separation = 0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("1_7jktm")
+script = ExtResource("4_dinhu")
 
 [node name="CharacterTex1" type="TextureRect" parent="Layout/CharactersTextures" unique_id=1386096473]
 layout_mode = 1
@@ -210,7 +211,7 @@ offset_top = -105.0
 offset_right = 378.0
 offset_bottom = 225.0
 grow_vertical = 0
-texture = ExtResource("2_e2o6t")
+texture = ExtResource("1_0tnpc")
 stretch_mode = 5
 
 [node name="CharacterTex2" type="TextureRect" parent="Layout/CharactersTextures" unique_id=2063461668]
@@ -226,7 +227,7 @@ offset_right = 165.0
 offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 0
-texture = ExtResource("2_e2o6t")
+texture = ExtResource("1_0tnpc")
 stretch_mode = 5
 
 [node name="CharacterTex3" type="TextureRect" parent="Layout/CharactersTextures" unique_id=659423490]
@@ -242,7 +243,7 @@ offset_right = -48.0
 offset_bottom = 225.0
 grow_horizontal = 0
 grow_vertical = 0
-texture = ExtResource("2_e2o6t")
+texture = ExtResource("1_0tnpc")
 stretch_mode = 5
 
 [node name="DialogSystem" type="Control" parent="Layout" unique_id=1150911776]
@@ -276,7 +277,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 58.0
 grow_horizontal = 2
-theme = ExtResource("1_80nbo")
+theme = ExtResource("5_kvuet")
 theme_override_font_sizes/normal_font_size = 32
 theme_override_font_sizes/bold_font_size = 32
 theme_override_font_sizes/bold_italics_font_size = 32
@@ -295,13 +296,13 @@ anchor_bottom = 0.5
 offset_top = 61.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_80nbo")
+theme = ExtResource("5_kvuet")
 bbcode_enabled = true
 text = "Message"
 scroll_active = false
 scroll_following_visible_characters = true
 visible_characters_behavior = 1
-script = ExtResource("3_feb5d")
+script = ExtResource("6_trtic")
 
 [node name="DialogAnimationPlayer" type="AnimationPlayer" parent="Layout/DialogSystem" unique_id=1130070596]
 unique_name_in_owner = true
@@ -321,10 +322,13 @@ offset_right = 285.0
 offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_80nbo")
+theme = ExtResource("5_kvuet")
 theme_override_constants/separation = 12
 alignment = 1
-script = ExtResource("7_j5wjh")
+script = ExtResource("7_ir15t")
+
+[node name="Audio" type="Node" parent="." unique_id=1180296552]
+script = ExtResource("8_ca42v")
 
 [node name="DialogTest" type="Node" parent="." unique_id=1301838731]
-script = ExtResource("4_fc0e3")
+script = ExtResource("9_rysoc")

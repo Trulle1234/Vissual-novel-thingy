@@ -33,6 +33,9 @@ func set_bg(sprite = null, anim = null, anim_speed = null):
 	
 	DialogManager.enqueue(DialogManager.set_background.bind(texture, anim, anim_speed))
 
+func play_sound(audio, volume = 0, pitch = 1):
+	DialogManager.enqueue(DialogManager.play_sound.bind(audio, volume, pitch))
+
 # opens a choice menue and returns the index of the selected choice
 func choice(options, callback: Callable = Callable()):
 	if not options:

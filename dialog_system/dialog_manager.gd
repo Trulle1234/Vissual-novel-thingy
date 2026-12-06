@@ -4,6 +4,7 @@ signal spoke(message, speaker: DialogCharacter, anim, anim_speed)
 signal showed(texture, pos, on_shelf, clear)
 signal set_bg(texture, anim, anim_speed)
 signal hid(pos)
+signal played_sound(audio, volume, pitch)
 signal opened_choice(options)
 signal opened_input(prompt)
 signal selected(choice)
@@ -80,6 +81,9 @@ func hide(pos):
 func set_background(texture, anim = null, anim_speed = 1):
 	set_bg.emit.call_deferred(texture, anim, anim_speed)
 	await bg_finished
+
+func play_sound(audio, volume, pitch):
+	played_sound.emit(audio, volume, pitch)
 
 func choice(options):
 	speaking = false
