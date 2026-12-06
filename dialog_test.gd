@@ -6,7 +6,12 @@ func _ready() -> void:
 	scene.set_def_anim("typewriter", 50)
 	scene.set_def_bg_anim("fade")
 	
-	bob.say("Hello!")
-	scene.set_bg(preload("uid://qcxqiaabamom"))
+	bob.say("What is ur name?")
+	
+	scene.input("", func(name):
+		bob.set_var("name", name[0].to_upper() + name.substr(1))
+	)
+	
+	bob.say(func(): return "Hello there " + bob.get_var("name") + "!")
 	
 	scene.play()

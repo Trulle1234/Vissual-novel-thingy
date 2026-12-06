@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="1_krae8"]
 
-[node name="Button1" type="Button" unique_id=1810827743]
+[node name="Button" type="Button" unique_id=1810827743]
 custom_minimum_size = Vector2(664, 0)
 theme = ExtResource("1_krae8")
 text = "Option 1"

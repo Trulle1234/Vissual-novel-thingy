@@ -45,6 +45,15 @@ func choice(options, callback: Callable = Callable()):
 			DialogManager.insert_commands(callback.bind(index))
 	)
 
+# opens a popup to take user input and returns their answer
+func input(placeholder = "", callback: Callable = Callable()):
+	DialogManager.enqueue(func():
+		var ans = await DialogManager.input(placeholder)
+		
+		if callback.is_valid():
+			DialogManager.insert_commands(callback.bind(ans))
+	)
+
 func branch(condition: Callable, on_true: Callable, on_false = null):
 	run(func():
 		if condition.call():

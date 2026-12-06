@@ -5,7 +5,8 @@ signal showed(texture, pos, on_shelf, clear)
 signal set_bg(texture, anim, anim_speed)
 signal hid(pos)
 signal opened_choice(options)
-signal choice_selected(index)
+signal opened_input(prompt)
+signal selected(choice)
 
 signal bg_finished
 signal advanced
@@ -84,7 +85,13 @@ func choice(options):
 	speaking = false
 	opened_choice.emit(options)
 	
-	return await choice_selected
+	return await selected
+
+func input(placeholder = ""):
+	speaking = false
+	opened_input.emit(placeholder)
+	
+	return await selected
 
 func _wait(time):
 	await get_tree().create_timer(time).timeout

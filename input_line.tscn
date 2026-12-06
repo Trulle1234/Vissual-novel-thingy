@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b3ew8idgt46t8"]
+
+[ext_resource type="Theme" uid="uid://btiygopctawqw" path="res://assets/theme.tres" id="1_egkpf"]
+
+[node name="LineEdit" type="LineEdit" unique_id=1636326782]
+offset_right = 664.0
+offset_bottom = 51.0
+theme = ExtResource("1_egkpf")
+alignment = 1
+context_menu_enabled = false
+emoji_menu_enabled = false
